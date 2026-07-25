@@ -2,3 +2,5 @@ node_modules/
 dist/
 *.log
 .env
+test.db
+seed-grant.js

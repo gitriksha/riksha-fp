@@ -1,17 +1,31 @@
 {
   "name": "riksha-fp",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "productName": "Riksha FP",
+  "version": "0.1.0",
+  "description": "Local-first equity compensation tracker for RSUs and stock options — no bank linking, no cloud.",
+  "main": "src/main/main.js",
   "directories": {
     "doc": "docs",
     "test": "tests"
   },
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs"
+  "author": "Pokrhitman",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "private": true,
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^43.2.0",
+    "electron-builder": "^26.15.3"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.0.1",
+    "chart.js": "^4.5.1"
+  },
+  "allowScripts": {
+    "electron-winstaller@5.4.0": true,
+    "better-sqlite3@13.0.1": true
+  }
 }
