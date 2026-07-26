@@ -1,0 +1,48 @@
+# Changelog
+
+All notable changes to Riksha FP are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+This project is pre-release; no versions have been tagged yet.
+
+## 2026-07-26
+
+### Added
+
+- Add-grant form in the renderer, covering company, grant, and vesting
+  schedule fields, with native HTML validation and sensible defaults
+  (12-month cliff, 48-month duration, monthly vesting).
+- `grants:add` IPC channel and a corresponding `addGrant` bridge function in
+  `preload.js`.
+- Server-side validation of submitted grants in the main process, including
+  ISO date format and a cross-field check that the cliff does not exceed the
+  total vesting duration.
+- Transactional save that upserts the company and inserts the grant as a
+  single atomic operation, so a failed grant insert cannot leave a modified
+  share price behind.
+- First stylesheet (`styles.css`): two-panel layout, CSS custom properties for
+  theming, and invalid-field highlighting via `:user-invalid`.
+- Grant cards now show grant-date price, current price, and percentage change
+  since grant, so the inputs to each valuation are visible alongside the
+  results.
+- Thousands separators on all monetary values via `Intl.NumberFormat`.
+
+### Fixed
+
+- `grants:getAll` returned no value, causing the grant list to fail silently
+  on load.
+- A grant-date price of zero was accepted, which produced a division by zero
+  in the change-since-grant calculation.
+- Errors thrown while reporting an error left the UI stuck on its initial
+  placeholder text with nothing logged; the console write now precedes the
+  DOM write in every `catch`.
+- Submitting twice in quick succession could insert a duplicate grant; the
+  submit button is now disabled for the duration of the save.
+
+### Known issues
+
+- Adding a grant for a company already tracked overwrites its current share
+  price with whatever the form contains, silently revaluing every existing
+  grant for that ticker. A separate price-update action is planned.
+- Grants saved without a label render as `null`.
+- Currency is hardcoded to `$`; multi-currency support is Phase 3.

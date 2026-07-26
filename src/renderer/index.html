@@ -2,11 +2,121 @@
 <html>
     <head>
         <meta charset="UTF-8">
+        <link rel="stylesheet" href="./css/styles.css">
         <title>Riksha FP</title>
     </head>
     <body>
-        <h1>Riksha FP</h1>
-        <div id ="grants-list">Loading grants...</div>
+        <header class="app-header">
+            <h1>Riksha FP</h1>
+            <p class="tagline">Local-first equity compensation tracker</p>
+        </header>
+
+        <main class="layout">
+            <section class="panel">
+                <h2>Add a grant</h2>
+
+                <form id="add-grant-form">
+                    <fieldset>
+                        <legend>Company</legend>
+
+                        <div class="field">
+                            <label for="ticker">Ticker</label>
+                            <input type="text" id="ticker" name="ticker"
+                                placeholder="GOOG" maxlength="10"
+                                autocomplete="off" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="company-name">Company name</label>
+                            <input type="text" id="company-name" name="company_name"
+                                placeholder="Alphabet Inc." required>
+                        </div>
+
+                        <div class="field">
+                            <label for="current-fmv">Current share price</label>
+                            <input type="number" id="current-fmv" name="current_fmv"
+                                placeholder="175.50" min="0" step="0.01" required>
+                            <p class="hint">Entered by you. Riksha FP never fetches prices.</p>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Grant</legend>
+
+                        <div class="field">
+                            <label for="employer">Employer</label>
+                            <input type="text" id="employer" name="employer"
+                                placeholder="Google" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="label">Label <span class="optional">(optional)</span></label>
+                            <input type="text" id="label" name="label"
+                                placeholder="New hire grant">
+                        </div>
+
+                        <div class="field">
+                            <label for="grant-date">Grant date</label>
+                            <input type="date" id="grant-date" name="grant_date" required>
+                        </div>
+
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="total-units">Total units</label>
+                                <input type="number" id="total-units" name="total_units"
+                                    placeholder="500" min="1" step="1" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="grant-date-fmv">Price at grant</label>
+                                <input type="number" id="grant-date-fmv" name="grant_date_fmv"
+                                    placeholder="140.00" min="0.01" step="0.01" required>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Vesting schedule</legend>
+
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="cliff-months">Cliff (months)</label>
+                                <input type="number" id="cliff-months" name="cliff_months"
+                                    value="12" min="0" step="1" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="duration-months">Duration (months)</label>
+                                <input type="number" id="duration-months" name="vesting_duration_months"
+                                    value="48" min="1" step="1" required>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="vesting-frequency">Vesting frequency</label>
+                            <select id="vesting-frequency" name="vesting_frequency" required>
+                                <option value="monthly" selected>Monthly</option>
+                                <option value="quarterly">Quarterly</option>
+                                <option value="annual">Annual</option>
+                            </select>
+                        </div>
+                    </fieldset>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Save grant</button>
+                        <button type="reset" class="btn-secondary">Clear</button>
+                    </div>
+
+                    <p id="form-message" class="form-message" role="status"></p>
+                </form>
+            </section>
+
+            <section class="panel">
+                <h2>Your grants</h2>
+                <div id="grants-list">Loading grants...</div>
+            </section>
+        </main>
+
         <script src="renderer.js"></script>
     </body>
 </html>
